@@ -1,0 +1,32 @@
+
+ Objective
+Ensure system access is based on hospital user roles.
+
+   Flow
+1. User logs in
+2. Authenticated with OAuth2
+3. JWT generated → contains role & tenant
+4. Each action request validates token
+5. Backend checks permission
+6. Frontend only shows allowed modules
+
+   Example
+✓ Doctor → Can view, diagnose & prescribe
+✗ Nurse → Cannot write prescriptions
+✓ Lab Tech → Only sees lab module
+✓ Manager → Can monitor overall hospital usage
+
+   Backend Logic
+if token.role == "doctor":
+allowPrescription()
+else:
+deny()
+
+   Frontend Example
+if role == "nurse":
+showNursePanel()
+elif role == "doctor":
+showDoctorDashboard()
+
+Roles is Inside JWT, backend checks access, frontend hides irrelevant features. 
+

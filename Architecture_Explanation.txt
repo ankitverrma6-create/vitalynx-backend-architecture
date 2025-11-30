@@ -1,0 +1,63 @@
+
+
+  1. Frontend Layer
+- Built using HTML/CSS/JS (later React/Angular possible)
+- Supports multilingual interface (English & Hindi)
+- Fully responsive UI designed for doctors, nurses & hospital staff
+
+  2. Backend Layer (Modular Monolith)
+- Developed in Node.js/Spring Boot (modular monolith style)
+- All services inside one application but logically divided:
+- Authentication Module
+- Patient Management
+- Doctor & Prescription Module
+- Lab & Pharmacy Module
+- AI Assistant Module
+- Faster to build and maintain at hackathon level
+- Future conversion to microservices possible
+
+  3. Database Design (Schema-Per-Tenant)
+- Each hospital has separate schema for full data isolation
+- Example schemas:
+- vitalynx_hospital_01
+- vitalynx_hospital_02
+- Secure multi-hospital support
+
+  4. Authentication (OAuth2)
+- Verifies user identity using credentials
+- Upon successful authentication → JWT token issued
+
+  5. Authorization (JWT)
+  Example:
+Each login generates a new JWT token containing:
+{
+"user_id": "U123",
+"role": "doctor",
+"tenant_id": "hospital_01"
+}
+- Token verified in each backend request
+- Role & tenant checked before access allowed
+
+  6. Role-Based Access Control (RBAC)
+- Nurse → Only vitals & admission
+- Doctor → Diagnosis & prescription
+- Lab Tech → Test upload
+- Pharmacy → Medication handling
+- Admin → Full access
+
+  7. AI Integration
+- LLM API used
+- Helps staff understand prescriptions, system usage & patient history
+- Zero training implementation support
+
+  8. Deployment Strategy
+- Docker container
+- NGINX for routing
+- AWS/Azure/GCP for cloud scaling
+
+   Summary
+OAuth2 → User verify
+JWT → Access control
+Monolithic backend → Fast dev
+Schema-per-Tenant → Secure structure
+AI → Supports onboarding & operations

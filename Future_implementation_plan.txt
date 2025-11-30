@@ -1,0 +1,10 @@
+1. Move from Modular Monolith to Microservices once scaling beyond 10+ hospitals
+2. Integrate lab and prescription services into independent API services
+3. Enable cloud auto-scaling using Kubernetes
+4. Build a microservice for AI-based clinical decision support
+5. Add mobile app support for doctor & patient dashboards
+6. Implement Kafka or RabbitMQ for real-time event processing
+7. Integrate IoT medical devices for automated vitals monitoring
+8. Add electronic billing & insurance claim system
+
+This future roadmap ensures the system stays scalable, secure, and enterprise-ready

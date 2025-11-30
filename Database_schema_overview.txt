@@ -1,0 +1,18 @@
+Schema-per-tenant design:
+- Each hospital has its own schema for database isolation.
+Example:
+vitalynx_hospital_01
+vitalynx_hospital_02
+vitalynx_hospital_03
+
+Core tables (per tenant):
+- Users (user_id, name, role, hospital_id)
+- Patients (patient_id, name, history, hospital_id)
+- Appointments
+- Diagnosis
+- Prescription
+- Inventory (pharmacy)
+
+Tenant identification logic:
+Backend uses `tenant_id` from JWT token to route database queries to respective schema.
+
